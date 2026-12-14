@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/Data/" />
+  <Folder Name="/Models/">
+    <File Path="BoughtTicket.cs" />
+    <File Path="RouteInfo.cs" />
+  </Folder>
+  <Folder Name="/Services/">
+    <File Path="TicketService.cs" />
+  </Folder>
+  <Folder Name="/Views/" />
+  <Project Path="../BusStationApp.Tests/BusStationApp.Tests.csproj" Id="744d0312-e642-4446-9a7d-d186c01f0b73" />
+  <Project Path="BusStationApp.csproj" />
+</Solution>

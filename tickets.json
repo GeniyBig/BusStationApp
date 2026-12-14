@@ -1,0 +1,80 @@
+[
+  {
+    "Id": 1,
+    "FromCity": "Москва", //Откуда
+    "ToCity": "Санкт-Петербург", // Куда
+    "DepartureTime": "00:30", //Отправление
+    "ArrivalTime": "09:30", //Приезд
+    "Duration": "9 часов", //Сумма поездки
+    "Carrier": "Автотранс", // Перевозчик
+    "Schedule": "ежедневно", //Ренж поездок
+    "Price": 1800, //Цена
+    "TotalSeats": 24, //Сумма мест
+    "TakenSeats": [ 3, 4, 11, 15 ] // Занятые места
+  },
+  {
+    "Id": 2,
+    "FromCity": "Москва",
+    "ToCity": "Казань",
+    "DepartureTime": "08:00",
+    "ArrivalTime": "20:00",
+    "Duration": "12 часов",
+    "Carrier": "Волга-Лайн",
+    "Schedule": "ежедневно",
+    "Price": 2200,
+    "TotalSeats": 24,
+    "TakenSeats": [ 1, 2, 8 ]
+  },
+  {
+    "Id": 3,
+    "FromCity": "Москва",
+    "ToCity": "Нижний Новгород",
+    "DepartureTime": "14:15",
+    "ArrivalTime": "20:45",
+    "Duration": "6 ч. 30 мин.",
+    "Carrier": "Автотранс",
+    "Schedule": "ежедневно",
+    "Price": 1300,
+    "TotalSeats": 24,
+    "TakenSeats": [ 5, 6, 19, 20 ]
+  },
+  {
+    "Id": 4,
+    "FromCity": "Санкт-Петербург",
+    "ToCity": "Москва",
+    "DepartureTime": "22:00",
+    "ArrivalTime": "07:00",
+    "Duration": "9 часов",
+    "Carrier": "Северный экспресс",
+    "Schedule": "ежедневно",
+    "Price": 1950,
+    "TotalSeats": 24,
+    "TakenSeats": [ 2, 12, 14 ]
+  },
+  {
+    "Id": 5,
+    "FromCity": "Феодосия", //Откуда
+    "ToCity": "Щелкино", // Куда
+    "DepartureTime": "00:30", //Отправление
+    "ArrivalTime": "09:30", //Приезд
+    "Duration": "9 часов", //Сумма поездки
+    "Carrier": "Автотранс", // Перевозчик
+    "Schedule": "ежедневно", //Ренж поездок
+    "Price": 550, //Цена
+    "TotalSeats": 24, //Сумма мест
+    "TakenSeats": [ 3, 4, 11, 15 ] // Занятые места
+  },
+  {
+    "Id": 6,
+    "FromCity": "Щелкино", //Откуда
+    "ToCity": "Феодосия", // Куда
+    "DepartureTime": "00:30", //Отправление
+    "ArrivalTime": "09:30", //Приезд
+    "Duration": "9 часов", //Сумма поездки
+    "Carrier": "Автотранс", // Перевозчик
+    "Schedule": "ежедневно", //Ренж поездок
+    "Price": 550, //Цена
+    "TotalSeats": 24, //Сумма мест
+    "TakenSeats": [ 3, 4, 11, 15 ] // Занятые места
+  }
+]

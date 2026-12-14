@@ -1,0 +1,174 @@
+﻿<Window x:Class="BusStationApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Автовокзал"
+        Height="780" Width="1100"
+        MinHeight="650" MinWidth="900"
+        WindowStartupLocation="CenterScreen"
+        Background="#121214">
+
+    <Grid>
+        <!-- ================= СЛОЙ 1: ОСНОВНЫЕ ЭКРАНЫ ================= -->
+        <Grid x:Name="MainContentLayer" Background="#121214">
+
+            <!-- ЭКРАН 0: ВЫБОР РОЛИ (ОТКРЫВАЕТСЯ ПРИ ЗАПУСКЕ) -->
+            <ContentControl x:Name="RoleSelectionContainer" Visibility="Visible"/>
+
+            <!-- ЭКРАН АДМИНИСТРАТОРА -->
+            <ContentControl x:Name="AdminScreenContainer" Visibility="Collapsed"/>
+
+            <!-- ЭКРАН 1: ПОИСК БИЛЕТОВ (ПОЛЬЗОВАТЕЛЬ) -->
+            <Grid x:Name="SearchScreenView" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- 1. Верхняя панель: Закрыть, Сменить роль и Купленные билеты -->
+                <Grid Grid.Row="0" Margin="25,20,25,10">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                        <Button Content="Закрыть" Click="OnCloseAppClick"
+                                Width="110" Height="38" Margin="0,0,10,0"
+                                Background="#1E1E22" Foreground="White" BorderBrush="#3F3F46" BorderThickness="1.5"
+                                FontSize="14" FontWeight="SemiBold" Cursor="Hand">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="8"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+
+                        <Button Content="Сменить роль" Click="OnBackToRoleSelectionClick"
+                                Height="38" Padding="14,0"
+                                Background="#1E1E22" Foreground="#E4E4E7" BorderBrush="#3F3F46" BorderThickness="1.5"
+                                FontSize="14" FontWeight="SemiBold" Cursor="Hand">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="8"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                    </StackPanel>
+
+                    <Button x:Name="BtnGoToPurchased" Content="Купленные билеты" Click="OnOpenPurchasedTicketsClick"
+                            HorizontalAlignment="Right" Height="38" Padding="18,0"
+                            Background="#1E1E22" Foreground="White" BorderBrush="#3F3F46" BorderThickness="1.5"
+                            FontSize="14" FontWeight="SemiBold" Cursor="Hand">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="8"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </Grid>
+
+                <!-- 2. Блок ввода: Откуда, Куда, Найти -->
+                <StackPanel Grid.Row="1" HorizontalAlignment="Center" Width="480" Margin="0,10,0,25">
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Откуда" Foreground="#E4E4E7" FontSize="16" FontWeight="Medium" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="ComboFrom" Grid.Column="1" Height="40"
+                                  IsEditable="True"
+                                  IsTextSearchEnabled="False"
+                                  StaysOpenOnEdit="True"
+                                  FontSize="15" VerticalContentAlignment="Center" Background="#1E1E22" Foreground="Black"
+                                  KeyUp="OnCityKeyUp"/>
+                    </Grid>
+
+                    <Grid Margin="0,0,0,18">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Куда" Foreground="#E4E4E7" FontSize="16" FontWeight="Medium" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="ComboTo" Grid.Column="1" Height="40"
+                                  IsEditable="True"
+                                  IsTextSearchEnabled="False"
+                                  StaysOpenOnEdit="True"
+                                  FontSize="15" VerticalContentAlignment="Center" Background="#1E1E22" Foreground="Black"
+                                  KeyUp="OnCityKeyUp"/>
+                    </Grid>
+
+                    <Button Content="Найти" Click="OnSearchClick"
+                            Width="220" Height="44" HorizontalAlignment="Center"
+                            Background="#2563EB" Foreground="White" BorderThickness="0"
+                            FontSize="16" FontWeight="Bold" Cursor="Hand">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="10"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </StackPanel>
+
+                <!-- 3. Список найденных билетов -->
+                <Border Grid.Row="2" Margin="35,0,35,25"
+                        Background="#18181B" BorderBrush="#27272A" BorderThickness="2" CornerRadius="16" Padding="15">
+                    <Grid>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <ItemsControl x:Name="TicketsList">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="#202024" BorderBrush="#3F3F46" BorderThickness="1.5"
+                                                CornerRadius="12" Margin="5,0,5,15" Padding="20">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <StackPanel Grid.Column="0">
+                                                    <TextBlock Text="{Binding RouteTitle}" FontSize="20" FontWeight="Bold" Foreground="White"/>
+                                                    <TextBlock Text="{Binding TimeInfo}" FontSize="15" Foreground="#A1A1AA" Margin="0,8,0,0"/>
+                                                    <TextBlock Text="{Binding CarrierDisplay}" FontSize="14" Foreground="#71717A" Margin="0,6,0,0"/>
+                                                </StackPanel>
+
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                                    <TextBlock Text="{Binding ScheduleDisplay}" FontSize="13" Foreground="#A1A1AA" HorizontalAlignment="Right" Margin="0,0,0,4"/>
+                                                    <TextBlock Text="{Binding PriceDisplay}" FontSize="18" FontWeight="Bold" Foreground="#10B981" HorizontalAlignment="Right" Margin="0,0,0,10"/>
+
+                                                    <Button Content="Купить" Tag="{Binding}" Click="OnBuyTicketClick"
+                                                            Width="150" Height="40" Background="#16A34A" Foreground="White" BorderThickness="0"
+                                                            FontSize="15" FontWeight="Bold" Cursor="Hand">
+                                                        <Button.Resources>
+                                                            <Style TargetType="Border">
+                                                                <Setter Property="CornerRadius" Value="8"/>
+                                                            </Style>
+                                                        </Button.Resources>
+                                                    </Button>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+
+                        <!-- Плашка "Билетов не найдено" -->
+                        <Border x:Name="EmptyStateBorder" Visibility="Collapsed"
+                                Background="#202024" BorderBrush="#3F3F46" BorderThickness="1" CornerRadius="14"
+                                Padding="35,25" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock Text="🚍" FontSize="42" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                                <TextBlock Text="Билетов не найдено" FontSize="18" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Попробуйте изменить города отправления и прибытия." FontSize="14" Foreground="#A1A1AA" Margin="0,6,0,0" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- ЭКРАН 2: КУПЛЕННЫЕ БИЛЕТЫ -->
+            <ContentControl x:Name="PurchasedScreenContainer" Visibility="Collapsed"/>
+        </Grid>
+
+        <!-- ================= СЛОЙ 2: ОВЕРЛЕЙ ЗАТЕМНЕНИЯ ================= -->
+        <Grid x:Name="ModalOverlay" Background="#CC000000" Visibility="Collapsed">
+            <ContentControl x:Name="ModalContainer" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Grid>
+    </Grid>
+</Window>
